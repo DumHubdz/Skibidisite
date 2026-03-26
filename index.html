@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidHub - Key Script</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(90deg, #0a0a0a, #1a1a2e, #0a0a0a);
+        }
+        
+        .square {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .key-box {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00f0ff; }
+            to { text-shadow: 0 0 30px #00f0ff; }
+        }
+        
+        .countdown {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .task-image {
+            filter: brightness(1.05);
+        }
+
+        .key-script {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white font-inter overflow-x-hidden">
+    <!-- HEADER -->
+    <div class="header-gradient border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-8 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-cyan-500 rounded-2xl flex items-center justify-center text-xl font-bold text-black">K</div>
+                <div>
+                    <h1 class="text-3xl font-semibold tracking-tighter">KidHub</h1>
+                    <p class="text-xs text-cyan-400 -mt-1">Key Script System</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-8 text-sm">
+                <a href="#" onclick="showInfo()" class="hover:text-cyan-400">Hướng dẫn</a>
+                <div class="px-5 py-2 bg-white/5 hover:bg-white/10 rounded-3xl text-xs font-medium flex items-center gap-2">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    HỆ THỐNG HOẠT ĐỘNG
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-8 py-12">
+        
+        <!-- KEY SECTION -->
+        <div id="key-section" class="space-y-8">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-2 bg-white/5 text-cyan-400 text-sm font-medium px-6 py-2 rounded-3xl mb-3">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+                    </span>
+                    KEY ĐANG HOẠT ĐỘNG
+                </div>
+                <h2 class="text-4xl font-semibold tracking-tighter">Key hiện tại của bạn</h2>
+            </div>
+
+            <div class="bg-zinc-900 border border-white/10 rounded-3xl p-8 shadow-2xl key-box">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <p class="text-sm text-zinc-400 mb-2">KEY SCRIPT</p>
+                        <div id="current-key" 
+                             class="key-script text-sm md:text-base font-medium bg-black/60 px-8 py-6 rounded-2xl border border-cyan-400/30 text-cyan-300 overflow-auto max-h-96">
+                            KidHub69687JPWEG
+                        </div>
+                    </div>
+                    <button onclick="copyKey()" 
+                            class="ml-6 flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white px-7 py-4 rounded-2xl text-sm font-medium h-fit">
+                        <span>Sao chép</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16v-4m4 4v4m-8-8h8a2 2 0 002-2V6a2 2 0 00-2-2H8a2 2 0 00-2 2v4a2 2 0 002 2z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white/5 rounded-3xl p-8">
+                <p class="text-zinc-400 text-lg">Thời gian còn lại</p>
+                <div id="countdown" class="countdown text-7xl font-semibold text-cyan-300 font-mono tracking-[4px]">23:59:59</div>
+            </div>
+        </div>
+
+        <!-- TASK SECTION -->
+        <div id="task-section" class="hidden">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex justify-center mb-10">
+                    <img src="https://i.ibb.co.com/dMpWW/images.jpeg" 
+                         alt="Nhiệm vụ" 
+                         class="task-image rounded-3xl shadow-2xl max-w-full h-auto"
+                         style="max-height: 380px;">
+                </div>
+
+                <div class="text-center mb-12">
+                    <div class="inline-flex bg-red-500/10 text-red-400 px-6 py-2 rounded-3xl text-sm font-medium mb-4">
+                        KEY ĐÃ HẾT HẠN - LÀM NHIỆM VỤ ĐỂ LẤY KEY MỚI
+                    </div>
+                    <h2 class="text-5xl font-semibold tracking-tighter">Nhiệm vụ lấy key mới</h2>
+                    <p class="text-zinc-400 text-xl mt-3">Ấn vào 4 khối và chờ thời gian quy định</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                    <div onclick="startBlock(0)" id="block-1" class="square group bg-zinc-900 border-2 border-white/20 hover:border-cyan-400 rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer h-64">
+                        <div class="text-2xl font-semibold mb-6">Khối 1</div>
+                        <div id="timer-1" class="text-7xl font-mono font-bold text-cyan-300">20</div>
+                        <div class="text-sm text-zinc-400 mt-3">giây</div>
+                        <div id="status-1" class="mt-8 text-xs font-medium text-transparent group-hover:text-cyan-400">ẤN ĐỂ BẮT ĐẦU</div>
+                    </div>
+
+                    <div onclick="startBlock(1)" id="block-2" class="square group bg-zinc-900 border-2 border-white/20 hover:border-cyan-400 rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer h-64">
+                        <div class="text-2xl font-semibold mb-6">Khối 2</div>
+                        <div id="timer-2" class="text-7xl font-mono font-bold text-cyan-300">30</div>
+                        <div class="text-sm text-zinc-400 mt-3">giây</div>
+                        <div id="status-2" class="mt-8 text-xs font-medium text-transparent group-hover:text-cyan-400">ẤN ĐỂ BẮT ĐẦU</div>
+                    </div>
+
+                    <div onclick="startBlock(2)" id="block-3" class="square group bg-zinc-900 border-2 border-white/20 hover:border-cyan-400 rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer h-64">
+                        <div class="text-2xl font-semibold mb-6">Khối 3</div>
+                        <div id="timer-3" class="text-7xl font-mono font-bold text-cyan-300">40</div>
+                        <div class="text-sm text-zinc-400 mt-3">giây</div>
+                        <div id="status-3" class="mt-8 text-xs font-medium text-transparent group-hover:text-cyan-400">ẤN ĐỂ BẮT ĐẦU</div>
+                    </div>
+
+                    <div onclick="startBlock(3)" id="block-4" class="square group bg-zinc-900 border-2 border-white/20 hover:border-cyan-400 rounded-3xl p-8 flex flex-col items-center justify-center cursor-pointer h-64">
+                        <div class="text-2xl font-semibold mb-6">Khối 4</div>
+                        <div id="timer-4" class="text-7xl font-mono font-bold text-cyan-300">50</div>
+                        <div class="text-sm text-zinc-400 mt-3">giây</div>
+                        <div id="status-4" class="mt-8 text-xs font-medium text-transparent group-hover:text-cyan-400">ẤN ĐỂ BẮT ĐẦU</div>
+                    </div>
+                </div>
+
+                <button onclick="claimNewKey()" 
+                        id="get-key-btn"
+                        class="hidden mt-16 mx-auto bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-black font-semibold text-2xl px-20 py-7 rounded-3xl shadow-2xl shadow-cyan-500/40">
+                    LẤY KEY MỚI (SCRIPT)
+                </button>
+
+                <p class="text-center text-xs text-zinc-400 mt-10">
+                    Ấn theo bất kỳ thứ tự nào • Chờ hết thời gian từng khối
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="max-w-6xl mx-auto px-8 py-8 border-t border-white/10 text-xs text-zinc-500 flex justify-between items-center">
+        <div>Hệ thống tự động thay key mỗi 24 giờ</div>
+        <div class="flex items-center gap-6">
+            <span onclick="resetSystem()" class="cursor-pointer hover:text-white">Đặt lại hệ thống</span>
+            <span>© KidHub Script</span>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div onclick="if(event.target.id === 'modal') hideInfo()" id="modal"
+         class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-zinc-900 rounded-3xl max-w-lg w-full mx-4 p-8">
+            <h3 class="text-2xl font-semibold mb-6">Hướng dẫn</h3>
+            <div class="space-y-5 text-zinc-300">
+                <div>1. Key sẽ tự động hết hạn sau 24 giờ</div>
+                <div>2. Khi hết hạn, làm nhiệm vụ 4 khối (20s - 30s - 40s - 50s)</div>
+                <div>3. Hoàn thành hết 4 khối → Nhấn "Lấy Key Mới"</div>
+                <div>4. Key mới sẽ là **SCRIPT** và bắt đầu đếm ngược 24 giờ</div>
+            </div>
+            <button onclick="hideInfo()" 
+                    class="mt-8 w-full py-5 bg-white/10 hover:bg-white/20 rounded-3xl text-lg">
+                Đã hiểu
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentKey = "// KidHub Default Script Key\nconsole.log('KidHub Activated!');";
+        let expiryTime = Date.now() + 24 * 60 * 60 * 1000;
+        let needTask = false;
+        
+        let blockStates = [
+            { id: 1, duration: 20, timeLeft: 0, active: false, completed: false },
+            { id: 2, duration: 30, timeLeft: 0, active: false, completed: false },
+            { id: 3, duration: 40, timeLeft: 0, active: false, completed: false },
+            { id: 4, duration: 50, timeLeft: 0, active: false, completed: false }
+        ];
+
+        let taskTimerInterval = null;
+        let countdownInterval = null;
+
+        function saveToStorage() {
+            localStorage.setItem('kidhubKeyData', JSON.stringify({ 
+                key: currentKey, 
+                expiry: expiryTime 
+            }));
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem('kidhubKeyData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentKey = data.key;
+                expiryTime = data.expiry;
+            }
+            needTask = Date.now() >= expiryTime;
+        }
+
+        function formatTimeLeft(ms) {
+            const total = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(total / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            const s = total % 60;
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                const remaining = expiryTime - Date.now();
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    needTask = true;
+                    render();
+                    return;
+                }
+                document.getElementById('countdown').textContent = formatTimeLeft(remaining);
+            }, 1000);
+        }
+
+        function renderBlocks() {
+            for (let i = 0; i < 4; i++) {
+                const block = blockStates[i];
+                const el = document.getElementById(`block-${i+1}`);
+                const timer = document.getElementById(`timer-${i+1}`);
+                const status = document.getElementById(`status-${i+1}`);
+
+                if (!el || !timer) continue;
+
+                el.classList.remove('border-cyan-400', 'bg-cyan-600/20', 'border-green-400', 'bg-green-600/20');
+
+                if (block.completed) {
+                    el.classList.add('border-green-400', 'bg-green-600/20');
+                    timer.innerHTML = `<span class="text-5xl">✓</span>`;
+                    timer.classList.add('text-green-400');
+                    status.textContent = 'HOÀN THÀNH';
+                    status.classList.add('text-green-400');
+                } else if (block.active) {
+                    el.classList.add('border-cyan-400', 'bg-cyan-600/20');
+                    timer.textContent = block.timeLeft;
+                    status.textContent = 'ĐANG CHỜ...';
+                } else {
+                    timer.textContent = block.duration;
+                    status.textContent = 'ẤN ĐỂ BẮT ĐẦU';
+                }
+            }
+        }
+
+        function startTaskTimer() {
+            if (taskTimerInterval) return;
+            taskTimerInterval = setInterval(() => {
+                let allDone = true;
+                blockStates.forEach(block => {
+                    if (block.active && block.timeLeft > 0) {
+                        block.timeLeft--;
+                        if (block.timeLeft <= 0) {
+                            block.active = false;
+                            block.completed = true;
+                        }
+                    }
+                    if (!block.completed) allDone = false;
+                });
+
+                renderBlocks();
+
+                if (allDone) {
+                    clearInterval(taskTimerInterval);
+                    taskTimerInterval = null;
+                    document.getElementById('get-key-btn').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function startBlock(index) {
+            const block = blockStates[index];
+            if (block.active || block.completed) return;
+
+            block.active = true;
+            block.timeLeft = block.duration;
+            renderBlocks();
+            startTaskTimer();
+        }
+
+        function generateNewScriptKey() {
+            const scriptId = 'KH' + Math.random().toString(36).substring(2, 12).toUpperCase();
+            const version = (Math.random() * 3 + 1).toFixed(1);
+            
+            return `// ====================== KIDHUB SCRIPT KEY ======================\n` +
+                   `// Version: v${version}   |   ID: ${scriptId}\n` +
+                   `// Generated: ${new Date().toLocaleString('vi-VN')}\n` +
+                   `// Expiry: 24 giờ\n` +
+                   `// ===============================================================\n\n` +
+                   `console.log("%c✅ KidHub Key Activated Successfully!", "color: #00f0ff; font-size: 16px; font-weight: bold;");\n\n` +
+                   `window.KidHub = {\n` +
+                   `    key: "${scriptId}",\n` +
+                   `    activate: function() {\n` +
+                   `        console.log("%cKidHub Script is now running...", "color: #22ff88");\n` +
+                   `        // Paste script của bạn vào đây\n` +
+                   `    }\n` +
+                   `};\n\n` +
+                   `KidHub.activate();\n` +
+                   `// ===============================================================`;
+        }
+
+        function claimNewKey() {
+            currentKey = generateNewScriptKey();
+            
+            expiryTime = Date.now() + 24 * 60 * 60 * 1000;
+            saveToStorage();
+
+            // Reset blocks
+            blockStates.forEach(b => {
+                b.active = false;
+                b.completed = false;
+                b.timeLeft = 0;
+            });
+
+            document.getElementById('get-key-btn').classList.add('hidden');
+            needTask = false;
+            render();
+            startCountdown();
+
+            alert("✅ Đã tạo Key Script mới thành công!\nKey mới đã được cập nhật.");
+        }
+
+        function copyKey() {
+            navigator.clipboard.writeText(currentKey).then(() => {
+                const keyEl = document.getElementById('current-key');
+                const oldText = keyEl.textContent;
+                keyEl.textContent = "ĐÃ SAO CHÉP ✓\nDán vào console hoặc file .js để dùng";
+                setTimeout(() => { keyEl.textContent = oldText; }, 3000);
+            });
+        }
+
+        function render() {
+            const keySec = document.getElementById('key-section');
+            const taskSec = document.getElementById('task-section');
+
+            if (!needTask) {
+                keySec.classList.remove('hidden');
+                taskSec.classList.add('hidden');
+                document.getElementById('current-key').textContent = currentKey;
+                startCountdown();
+            } else {
+                keySec.classList.add('hidden');
+                taskSec.classList.remove('hidden');
+                renderBlocks();
+            }
+        }
+
+        function showInfo() {
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function hideInfo() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetSystem() {
+            if (confirm("Đặt lại toàn bộ hệ thống?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Khởi động
+        window.onload = () => {
+            loadFromStorage();
+            render();
+        };
+    </script>
+</body>
+</html>
